@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SponsAlert</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>SponsAlert</h1>
+        <p>Flag job listings with sponsorship red flags.</p>
+      </header>
+
+      <section class="section">
+        <h2>Sites</h2>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-linkedin" />
+          <span>LinkedIn Jobs</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-indeed" />
+          <span>Indeed</span>
+        </label>
+      </section>
+
+      <section class="section">
+        <h2>Matching</h2>
+        <label class="select">
+          <span>Match mode</span>
+          <select id="match-mode">
+            <option value="phrase">Phrase match (default)</option>
+            <option value="regex">Regex (advanced)</option>
+          </select>
+        </label>
+        <p class="helper">Regex uses JavaScript syntax and is case-insensitive.</p>
+      </section>
+
+      <section class="section">
+        <div class="keywords-header">
+          <h2>Keywords</h2>
+          <span id="keyword-count">0</span>
+        </div>
+        <textarea id="keywords" rows="8" spellcheck="false"></textarea>
+        <p class="helper">One per line. Commas also work.</p>
+      </section>
+
+      <button id="save">Save Settings</button>
+      <p id="status" class="status" aria-live="polite"></p>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
